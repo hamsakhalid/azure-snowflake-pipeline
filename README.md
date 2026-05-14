@@ -23,56 +23,56 @@ The pipeline ingests raw patient claims, provider data, and lab results from mul
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│                         DATA SOURCES                                  │
-│                                                                        │
-│   REST APIs       CSV/Excel Files        SQL Server DB           │
-│  (FHIR Claims)      (Provider Roster)      (Legacy EHR)               │
+│                         DATA SOURCES                                 │
+│                                                                      │
+│   REST APIs       CSV/Excel Files        SQL Server DB               │
+│  (FHIR Claims)      (Provider Roster)      (Legacy EHR)              │
 └─────────────────────────┬────────────────────────────────────────────┘
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│              INGESTION — Azure Data Factory (ADF)                     │
-│                                                                        │
-│   • Parameterized Copy Activities                                      │
-│   • REST API Linked Services                                           │
-│   • Blob Storage Triggers (event-based)                               │
-│   • Error handling + retry logic                                       │
+│              INGESTION — Azure Data Factory (ADF)                    │
+│                                                                      │
+│   • Parameterized Copy Activities                                    │
+│   • REST API Linked Services                                         │
+│   • Blob Storage Triggers (event-based)                              │
+│   • Error handling + retry logic                                     │
 └─────────────────────────┬────────────────────────────────────────────┘
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│           STORAGE — Azure Data Lake Storage Gen2                      │
-│                                                                        │
-│   raw/          ← Landing zone (untouched source files)               │
-│   processed/    ← Cleaned, validated Parquet files                    │
-│   rejected/     ← Failed validation records (audit trail)             │
+│           STORAGE — Azure Data Lake Storage Gen2                     │
+│                                                                      │
+│   raw/          ← Landing zone (untouched source files)              │
+│   processed/    ← Cleaned, validated Parquet files                   │
+│   rejected/     ← Failed validation records (audit trail)            │
 └─────────────────────────┬────────────────────────────────────────────┘
                            │  Python ETL scripts
                            ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│           TRANSFORMATION — Python + Azure Functions                   │
-│                                                                        │
-│   • Schema validation & type enforcement                               │
-│   • PHI masking (HIPAA compliance)                                    │
-│   • Deduplication & SCD Type 2 logic                                  │
-│   • Business rule application                                          │
-│   • Data quality scoring                                               │
+│           TRANSFORMATION — Python + Azure Functions                  │
+│                                                                      │
+│   • Schema validation & type enforcement                             │
+│   • PHI masking (HIPAA compliance)                                   │
+│   • Deduplication & SCD Type 2 logic                                 │
+│   • Business rule application                                        │
+│   • Data quality scoring                                             │
 └─────────────────────────┬────────────────────────────────────────────┘
                            │  Snowflake Connector (Python)
                            ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│           WAREHOUSE — Snowflake (Star Schema)                         │
-│                                                                        │
-│   STAGING schema   →   Transient load tables                          │
-│   DIM schema       →   dim_patient, dim_provider, dim_date            │
-│   FACT schema      →   fact_claims, fact_lab_results                  │
-│   REPORTING schema →   Materialized views for BI                      │
+│           WAREHOUSE — Snowflake (Star Schema)                        │
+│                                                                      │
+│   STAGING schema   →   Transient load tables                         │
+│   DIM schema       →   dim_patient, dim_provider, dim_date           │
+│   FACT schema      →   fact_claims, fact_lab_results                 │
+│   REPORTING schema →   Materialized views for BI                     │
 └─────────────────────────┬────────────────────────────────────────────┘
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│           ANALYTICS — Power BI                                         │
-│   Claims Volume Dashboard │ Provider Performance │ Cost Analytics     │
+│           ANALYTICS — Power BI                                       │
+│   Claims Volume Dashboard │ Provider Performance │ Cost Analytics    │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -155,7 +155,8 @@ azure-snowflake-pipeline/
 
 ### 1. Clone & Setup
 ```bash
-git clone https://github.com/yourusername/azure-snowflake-pipeline.git
+git clone ...
+``` https://github.com/yourusername/azure-snowflake-pipeline.git
 cd azure-snowflake-pipeline
 
 python -m venv venv
@@ -266,5 +267,5 @@ MIT License — see [LICENSE](LICENSE) for details.
 ##  Author
 
 **[Hamsa Khalid]** — Senior Data Engineer  
-Azure Data Engineer Associate (DP-203) | Snowflake SnowPro Core | Databricks Certified
+Azure | Snowflake | Databricks | Python | ETL | Data Warehousing
 

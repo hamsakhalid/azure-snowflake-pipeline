@@ -1,0 +1,7 @@
+pandas
+pyarrow
+requests
+python-dotenv
+azure-storage-blob
+snowflake-connector-python
+pytest
